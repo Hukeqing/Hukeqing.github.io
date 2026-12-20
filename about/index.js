@@ -2,25 +2,42 @@ import { createStepController, installStepInputs } from './drivers.js';
 import { scenes } from './scene-config.js';
 import { createTimeline } from './timeline.js';
 
-const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
-
 function start() {
-    const scrollSurface = document.getElementById('bg');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const surface = document.querySelector('.animate-container');
+    const tip = document.querySelector('.scroll-tip');
     const timeline = createTimeline(scenes);
-    const render = (progress) => {
-        timeline.setProgress(progress);
-        window.scrollTo({ top: scrollSurface.offsetHeight * progress });
-    };
+    let progress = 0;
+    let height = 0;
 
-    const controller = createStepController({
-        maxProgress: timeline.totalDuration,
-        render,
-        // The scene sequence is unchanged; motion-sensitive visitors see the same states instantly.
-        getDuration: () => motionPreference.matches ? 0 : 1000,
-    });
+    function render(value) {
+        progress = value;
+        timeline.setProgress(value);
+        tip.hidden = value === timeline.totalDuration;
+        window.scrollTo(0, height * value);
+    }
 
-    render(0);
-    installStepInputs(controller);
+    function resize() {
+        height = surface.getBoundingClientRect().height;
+        render(progress);
+    }
+
+    try {
+        const controller = createStepController({
+            maxProgress: timeline.totalDuration,
+            render,
+            getDuration: () => reduced.matches ? 0 : 1000,
+        });
+        const observer = new ResizeObserver(resize);
+        document.body.classList.add('animated');
+        resize();
+        observer.observe(surface);
+        installStepInputs(controller);
+    } catch (error) {
+        document.body.classList.remove('animated');
+        timeline.reset();
+        throw error;
+    }
 }
 
 start();

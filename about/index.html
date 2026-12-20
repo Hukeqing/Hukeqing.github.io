@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="apple-touch-icon" sizes="76x76" href="/image/default/favicon.ico">
   <link rel="icon" href="/image/default/favicon.ico">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -29,15 +30,14 @@
 </head>
 
 <body>
-<div class="bg" id="bg"></div>
 <main aria-label="关于我">
   <section id="home" data-scene="home">
     <div class="animate-container">
       <div class="bg-image" style="background-image: url('/image/default/bg/main_bg.webp')"></div>
 
-      <div id="avatar" data-animate="avatar">
+      <div id="avatar">
         <img src="/image/about/avatar.png" alt="Shiroha 的头像" class="avatar">
-        <div id="avatar-name" data-animate="avatar-name">
+        <div id="avatar-name">
           <div>Shiroha</div>
           <nav class="links" aria-label="社交链接">
             <a href="https://github.com/Hukeqing" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="iconfont icon-github" aria-hidden="true"></i></a>
@@ -51,23 +51,23 @@
           </nav>
         </div>
       </div>
-      <div id="intro">
-        <div id="intro-1" data-animate="intro-1"><span>🎈</span>
+      <div id="intro" lang="en">
+        <div id="intro-1"><span>🎈</span>
           <span>A retired acmer</span></div>
-        <div id="intro-2" data-animate="intro-2"><span>💼</span>
+        <div id="intro-2"><span>💼</span>
           <span>A back-end engineer who working for the Alibaba Group now</span>
         </div>
-        <div id="intro-3" data-animate="intro-3"><span>❤️</span>
+        <div id="intro-3"><span>❤️</span>
           <span>A programmer who loves the free software and the open source community</span>
         </div>
-        <div id="intro-4" data-animate="intro-4"><span>📈</span>
+        <div id="intro-4"><span>📈</span>
           <span>building some interesting project on GitHub</span></div>
-        <div id="intro-5" data-animate="intro-5"><span>💻</span>
+        <div id="intro-5"><span>💻</span>
           <span>using C/C++ and Java for my daily work</span></div>
       </div>
-      <div id="home-title-1" data-animate="home-title-1">Ciallo～(∠・ω< )⌒★</div>
-      <div id="home-title-2" data-animate="home-title-2">欢迎光临寒舍～いらっしゃいませ～</div>
-      <div id="home-title-3" data-animate="home-title-3">
+      <div id="home-title-1" class="greeting">Ciallo～(∠・ω< )⌒★</div>
+      <div id="home-title-2" class="greeting">欢迎光临寒舍～いらっしゃいませ～</div>
+      <div id="home-title-3" class="greeting">
         <div>稍微来一些音乐<audio controls loop src="https://cdn.mauve.icu/bgm.mp3"></audio></div>
         <div>然后，请继续轻轻得向下滚动屏幕来阅读吧～</div>
       </div>
