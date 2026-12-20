@@ -1,29 +1,34 @@
 body {
     margin: 0;
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
+    background: #2f4154;
     font-family: Blueaka, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
     color: white;
-    scrollbar-width: none; /* Firefox */
 }
 
-.bg {
-    z-index: -100;
-    overflow: auto;
-    position: fixed;
-    top: 0;
-    width: 100vw;
-    height: 100vh;
+.animated {
+    overflow: hidden;
+    --profile-x: 20vw;
+    --profile-y: 40vh;
+    --profile-size: 20vh;
+    --title-bottom: 50vh;
+    --title-size: 3rem;
+}
+
+.animated section {
+    height: var(--height);
+}
+
+.animate-container {
+    position: relative;
+    isolation: isolate;
+    text-align: center;
 }
 
 .bg-image {
+    z-index: -1;
     position: absolute;
     margin: 0;
-    top: 0;
-    width: 100vw;
-    height: 100vh;
+    inset: 0;
     filter: brightness(70%);
     -webkit-filter: brightness(70%);
     background: center center / cover no-repeat;
@@ -61,50 +66,79 @@ body {
     }
 }
 
-.animate-container {
+/* The document remains readable if the modules fail to load. */
+body:not(.animated) .animate-container {
+    display: grid;
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 5vh 5vw;
+    gap: 1rem;
+    align-content: center;
+    overflow-wrap: anywhere;
+}
+
+body:not(.animated) .avatar {
+    width: min(30vh, 60vw);
+    height: auto;
+}
+
+body:not(.animated) .scroll-tip {
+    display: none;
+}
+
+.animated .animate-container {
     position: sticky;
     top: 0;
     width: 100vw;
     height: 100vh;
-    text-align: center;
     overflow: hidden;
 }
 
-.animate-container > div {
+.animated .animate-container > div {
     position: absolute;
 }
 
-#avatar {
+.animated #avatar {
     transform: translate(-50%, -50%);
 }
 
 #avatar-name {
-    position: absolute;
+    font-size: 2rem;
+    font-weight: 900;
 }
 
-#intro {
+.animated #avatar-name {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(50vh, 39vw);
+}
+
+.animated #intro {
     left: 40vw;
     top: 30vh;
     text-align: left;
-    line-height: 5vh;
-    white-space: nowrap;
-    overflow: hidden;
-    font-size: 2rem;
+    right: 0;
+    line-height: max(5vh, 1.25em);
+    overflow-wrap: anywhere;
+    font-size: clamp(1rem, 2.3vw, 2rem);
     pointer-events: none;
 }
 
 #intro-2 > span:last-child {
-    font-size: 1.6rem;
+    font-size: 0.8em;
 }
 
 #intro-3 > span:last-child {
-    font-size: 1.4rem;
+    font-size: 0.7em;
 }
 
-#home-title-1,
-#home-title-2,
-#home-title-3 {
+.greeting {
     width: 100%;
+}
+
+audio {
+    max-width: 90vw;
 }
 
 #building {
@@ -147,6 +181,100 @@ body {
     }
 }
 
-::-webkit-scrollbar {
-    display: none; /* Chrome Safari */
+@media (max-width: 1100px), (max-height: 600px) {
+    .animated {
+        --title-size: min(3rem, 4vw, 6vh);
+    }
+
+    .animated #intro {
+        right: 3vw;
+        line-height: 1.35;
+    }
+
+    #intro > div > span:last-child {
+        font-size: inherit;
+    }
+
+    .links > a > i {
+        font-size: clamp(18px, 3vw, 30px);
+        margin: 0 3px;
+    }
+}
+
+@media (max-height: 800px) and (orientation: landscape) {
+    #home-title-3 {
+        --title-bottom: clamp(25vh, 75vh - 200px, 50vh);
+    }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+    .animated #avatar-name {
+        width: 38vw;
+        font-size: min(1.6rem, 6vh);
+    }
+
+    .links {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        margin-top: 1vh;
+        line-height: 1.4;
+    }
+
+    .animated #intro {
+        top: 22vh;
+        font-size: clamp(13px, 4vh, 1.2rem);
+    }
+
+    #intro > div {
+        display: flex;
+        gap: .4em;
+    }
+
+    .scroll-tip {
+        transform: scale(.5);
+        transform-origin: bottom;
+    }
+}
+
+@media (max-width: 700px) and (orientation: portrait), (max-aspect-ratio: 3/4) {
+    .animated {
+        --profile-x: 50vw;
+        --profile-y: 14vh;
+        --profile-size: min(18vh, 36vw);
+        --title-bottom: 32vh;
+        --title-size: clamp(1.1rem, 4.6vw, 2rem);
+    }
+
+    .animated #avatar-name {
+        width: 96vw;
+        font-size: min(1.6rem, 4vh);
+        line-height: 1.2;
+        top: 100%;
+    }
+
+    .links {
+        margin-top: 1vh;
+        display: flex;
+        justify-content: space-evenly;
+    }
+
+    .links > a > i {
+        font-size: min(6vw, 3.5vh);
+    }
+
+    .animated #intro {
+        inset: 41vh 5vw auto;
+        font-size: clamp(14px, 2.2vh, 1.4rem);
+    }
+
+    #intro > div {
+        display: flex;
+        gap: .4em;
+        margin-bottom: 1vh;
+    }
+
+    .scroll-tip {
+        transform: scale(.6);
+        transform-origin: bottom;
+    }
 }
